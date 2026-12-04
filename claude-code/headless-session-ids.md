@@ -76,3 +76,14 @@ killed with `taskkill /F /T` after 15 s, then `--resume`.
 - `taskkill /F /T` left no orphans: 11 descendants were snapshotted, none alive
   3 s later. The killed work did not continue (the marker file the command would
   have written was absent).
+
+## `-c` continues the newest session in the cwd (verified)
+
+Verified on Claude Code 2.1.325: `claude -c -p "<prompt>"` continues the most
+recent session in the current directory. The second call returned the same
+`session_id` and recalled a codeword from the first call.
+
+`-c` picks the newest session in the cwd. When other headless sessions also
+run in that directory (for example sub-agents a skill spawns), `-c` can pick
+the wrong one. Use `claude --resume <session_id> -p` with the id from the first
+call's `--output-format json` result instead.
