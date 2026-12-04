@@ -62,7 +62,7 @@ When adding a new knowledgebase doc:
 ## Claude Code
 
 - [claude-code/agent-sdk-usage-data.md](claude-code/agent-sdk-usage-data.md) — extracting cost, token, context, and rate-limit data from the Agent SDK
-- [claude-code/headless-stream-json-sessions.md](claude-code/headless-stream-json-sessions.md) — `claude -p` stream-json persistent session (one process, many messages, mid-turn folding), context size from the last API call, AskUserQuestion via `--permission-prompt-tool stdio`, `--session-id` vs `--resume` errors, plugin MCP servers and `--strict-mcp-config`, variadic `--channels`, what bypass mode still prompts for, usage-limit windows and status line fields, sub-agent model resolution order
+- [claude-code/headless-stream-json-sessions.md](claude-code/headless-stream-json-sessions.md) — `claude -p` stream-json persistent session (one process, many messages, mid-turn folding), context size from the last API call, AskUserQuestion via `--permission-prompt-tool stdio`, `--session-id` vs `--resume` errors, `claude -p` exit 0 on failed work, background Bash waits, plugin MCP servers and `--strict-mcp-config`, variadic `--channels`, what bypass mode still prompts for, usage-limit windows and status line fields, sub-agent model resolution order
 - [claude-code/hook-state-transitions.md](claude-code/hook-state-transitions.md) — hook event types, state machines, configuration, `Stop` vs `StopFailure`, fail-open on unstartable hooks
 - [claude-code/headless-session-ids.md](claude-code/headless-session-ids.md) — `claude -p --session-id` chooses the id, `--resume` continues it
 - [claude-code/headless-session-ids.md](claude-code/headless-session-ids.md) — `claude -p --session-id` chooses the id, `--resume` continues it; second process on a busy id, resume from another cwd or worktree, kill mid-turn then resume
@@ -73,7 +73,7 @@ When adding a new knowledgebase doc:
 - [claude-code/oauth-tokens.md](claude-code/oauth-tokens.md) — Anthropic OAuth token taxonomy, endpoint compatibility, error-envelope quirks, `~/.claude.json` auth-file requirement, K8s Secret tmpfs reset
 - [claude-code/plugins.md](claude-code/plugins.md) — plugin caching, env vars, marketplace mechanics
 - [claude-code/settings-json-rewrites.md](claude-code/settings-json-rewrites.md) — Claude Code rewrites `settings.json`: unknown keys survive only at the top level, nested hook/rule keys are dropped, hook command strings (and their shell comments) survive
-- [claude-code/skills.md](claude-code/skills.md) — permission enforcement detail, shell injection mechanics
+- [claude-code/skills.md](claude-code/skills.md) — permission enforcement detail, shell injection mechanics, `disable-model-invocation` under headless `-p`
 - [claude-code/otel-native-telemetry.md](claude-code/otel-native-telemetry.md) — native OTEL event types, labels, query_source taxonomy, session state derivation signals
 - [claude-code/workflow-structured-output.md](claude-code/workflow-structured-output.md) — Workflow tool `args` global failure, `agent(schema:)` StructuredOutput mechanism, Ajv validation, schema constraint support matrix
 - [claude-code/websearch-and-subagent-tools.md](claude-code/websearch-and-subagent-tools.md) — WebSearch server-side execution vs WebFetch client-side egress, per-session search budget, non-verbatim results, sub-agent permission-prompt visibility, Bash output visibility
@@ -102,10 +102,11 @@ When adding a new knowledgebase doc:
 - [common/commit-conventions.md](common/commit-conventions.md) — commit type taxonomy evolution from AngularJS through Angular to Conventional Commits; why `chore` and `style` persist despite Angular dropping them
 - [common/crlf-wsl.md](common/crlf-wsl.md) — CRLF line endings silently break bash scripts under WSL; detection, one-off fix, and durable `.gitattributes` prevention
 - [common/gdbus-gvariant-escaping.md](common/gdbus-gvariant-escaping.md) — gdbus GVariant double-escaping of quotes in D-Bus extension output, JSON parsing fix
+- [common/flock-inherited-descriptor.md](common/flock-inherited-descriptor.md) — util-linux `flock FILE CMD`: CMD inherits the locked descriptor so killing flock does not release the lock; `-o` closes it first
 - [common/git-worktrees.md](common/git-worktrees.md) — one branch per worktree (exact error), worktree isolation, removing a dirty worktree needs `--force`
 - [common/git-remote-discovery.md](common/git-remote-discovery.md) — why `origin`/`upstream` are conventions not contracts
 - [common/mermaid-rendering.md](common/mermaid-rendering.md) — Mermaid rendering behaviors: node placement via connections, style color inheritance, subgraph nesting contrast, legend rendering, label quoting
-- [common/github-projects-v2-and-gh.md](common/github-projects-v2-and-gh.md) — Projects v2 polling cost, single-select option replacement keeping item values, view API limits, `since` filters, rate-limit behavior, `gh` quoting on PowerShell 5.1, `--attach` uploads
+- [common/github-projects-v2-and-gh.md](common/github-projects-v2-and-gh.md) — Projects v2 polling cost, single-select option replacement keeping item values, view API limits, `since` filters, rate-limit behavior, `gh` quoting on PowerShell 5.1, `--attach` uploads, submitted reviews clearing review requests
 - [common/powershell-5-1-traps.md](common/powershell-5-1-traps.md) — `ConvertFrom-Json` array unrolling, case-insensitive variables, ANSI source without BOM, `Set-Content` BOM
 - [common/tar-mtime.md](common/tar-mtime.md) — GNU tar mtime handling: default format stores whole seconds (extraction truncates nanoseconds), `--newer` tests mtime or ctime while `--newer-mtime` tests mtime only, filtering does not affect directory traversal, consequences for mtime-based delta transfers
 - [common/windows-11-and-powershell-5-1.md](common/windows-11-and-powershell-5-1.md) — Windows 11 Home missing features, `conhost --headless`, whisper-cli VC runtime exit code, Autologon, whisper.cpp Windows releases/model speed, PowerShell 5.1 ExitCode/stderr/BOM/alias traps
@@ -153,6 +154,7 @@ Standards counterpart: [standards/common/documentation-diagrams.md](https://gith
 ## Discord
 
 - [discord/threads.md](discord/threads.md) — docs-sourced thread facts: auto-unarchive on message unless locked, permissions for posting/un-archiving, `auto_archive_duration` values, name length, unstated rename/creation limits, deletion
+- [discord/thread-titles.md](discord/thread-titles.md) — card thread titles carry only `#NN [State] title` and are renamed only on board status change (channel-rename limits); attention is a bell reaction on the thread starter, reconciled after restart
 
 ## Observability
 

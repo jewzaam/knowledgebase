@@ -87,3 +87,29 @@ claude --channels=plugin:x@m plugin list
 Order of precedence: per-call `model` parameter, then agent frontmatter, then
 `CLAUDE_CODE_SUBAGENT_MODEL`, then the parent's model. A trivial haiku
 sub-agent costs about 40K tokens of overhead.
+
+## Exit code does not report failure of the requested work
+
+Observed while running headless Claude Code review sessions inside OpenShell
+sandboxes. `claude -p` exits 0 even when the work it was asked to do failed:
+
+- A `claude -p "/jewzaam-reviews:review"` run whose review failed (0/8
+  sub-agents, model unreachable) returned exit 0 with "Review failed" in the
+  result text.
+- A run whose only reply was "API Error: Connection refused" also exited 0.
+
+Judge success from the artifacts the run should have produced, not the exit
+code.
+
+## Background Bash commands
+
+- Verified on Claude Code 2.1.325: `claude -p` waits for a Bash command run
+  with `run_in_background` and is re-invoked by its completion notification
+  before exiting. Tested with a 45 s and a 900 s (15 min) sleep; the session
+  made no polling calls while waiting and replied with the command's output
+  after the notification.
+- Counter-observation, cause not established: in another headless session
+  (different model, served through a third-party provider), a background
+  `--wait` command was killed after about 10 minutes with the notification
+  "stopped after reaching its background time limit". The session recovered by
+  re-running it with an explicit `timeout` of 7200000 ms.

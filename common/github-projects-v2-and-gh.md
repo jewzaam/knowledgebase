@@ -69,3 +69,15 @@ from GitHub documentation and were not run.
   comment (up to 50 files; alt text cannot be set on videos). A 2.5 MB mp4
   plus a png uploaded in about 4 s. Video limit is 10 MB on free plans
   (docs).
+
+## Review requests and submitted reviews
+
+Observed while building a PR auto-review runner.
+
+- Submitting a review (a COMMENT review was observed) removes your personal
+  review request: the PR dropped out of `gh search prs --review-requested=@me`
+  on the next poll.
+- A pending (unsubmitted) review does not clear it (inferred: a PR with only
+  the user's pending review kept appearing in that search).
+- Inferred, unverified: `review-requested:@me` may match requests made to a
+  team the user is on, which a personal review may not clear.

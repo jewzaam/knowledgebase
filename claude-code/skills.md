@@ -116,3 +116,16 @@ before debugging behavior that "should work."
 
 Skill `description` fields are truncated at 250 characters in the `/` menu and
 in listing displays. Front-load the key use case in the first sentence.
+
+## `disable-model-invocation: true` and headless `-p`
+
+- A skill with `disable-model-invocation: true` runs when the slash command is
+  the `-p` prompt (`claude -p "/plugin:skill args"`): it counts as
+  user-invoked (observed: the review skill ran this way).
+- When the model itself tries to call such a skill through the Skill tool, it
+  is refused with: `Skill <name> cannot be used with Skill tool due to
+  disable-model-invocation. Ask the user to run /<name> themselves`.
+- Observed consequence, in headless review sessions run inside OpenShell
+  sandboxes: a plain-English follow-up prompt ("Validate every finding against
+  the code.") made the model reach for such a skill, get refused, and stop
+  without doing the work.
