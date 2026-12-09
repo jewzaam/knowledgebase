@@ -42,6 +42,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | Doc | Description |
 |---|---|
 | [PixInsight headless automation](astrophotography/pixinsight-headless-automation.md) | Running PixInsight 1.9.6 scripts without the GUI: command-line flags, settings slots, PJSR gotchas, loading the Canon Banding Reduction engine, RC-Astro BlurX/NoiseX/StarX timings and parameters, PixelMath symbols, MMT layers, stars-layer behaviour, UI Automation and DPI traps |
+| [PixInsight XISF astrometric solution](astrophotography/pixinsight-xisf-astrometric-solution.md) | WBPP/ImageSolver solution stored as XISF properties, header layout, Float32 pixel data, master-to-jpg rotation matching |
 
 ## [Build and CI/CD](build/)
 
@@ -128,6 +129,8 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | Doc | Description |
 |---|---|
 | [Gaia TAP Star Counts](astro/gaia-tap.md) | Querying Gaia DR3 star counts through the ESA TAP service: request shape, box search, which ADQL forms failed |
+| [Plate Solving](astro/plate-solving.md) | ASTAP CLI and databases, astrometry.net under Cygwin, tetra3rs thresholds, scale hypotheses for processed jpgs |
+| [Object Lookup Services](astro/object-lookup-services.md) | SIMBAD mirror and TAP quirks, CDS Sesame, closed AstroBin API |
 | [NINA Sequence Files](astro/nina-sequence-files.md) | Generating and checking NINA 3.2 sequence JSON with NINA's own classes, instruction types, file pattern tokens, UI automation limits |
 
 ## [Kubernetes](kubernetes/)
