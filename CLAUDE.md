@@ -50,7 +50,6 @@ When adding a new knowledgebase doc:
 ## Astrophotography
 
 - [astrophotography/pixinsight-headless-automation.md](astrophotography/pixinsight-headless-automation.md) — PixInsight 1.9.6 headless runs: `--automation-mode --run` flags and settings slots, silent-failure traps in PJSR scripts, `#define` macros vs `eval`, loading the Canon Banding Reduction engine without its dialog, RC-Astro BlurX/NoiseX/StarX parameters and CPU timings, PixelMath `symbols`, MMT layer array, near-zero stars layers, GUI automation on scaled displays
-- [astrophotography/pixinsight-xisf-astrometric-solution.md](astrophotography/pixinsight-xisf-astrometric-solution.md) — XISF masters store the WBPP/ImageSolver solution as `PCL:AstrometricSolution:*` properties (base64 doubles in the XML header), header layout, Float32 attachment pixel data, finding the rotation between a master and a processed jpg by star-only correlation
 
 ## Build and CI/CD
 
@@ -136,6 +135,7 @@ Standards counterpart: [standards/common/documentation-diagrams.md](https://gith
 - [astro/plate-solving.md](astro/plate-solving.md) — ASTAP CLI flags and one-line `.wcs`, database choice and hint sensitivity, brightness-based quad matching failing on stretched jpgs, silent database installers; astrometry.net under Cygwin (build, flags, index series, top-down row flip); tetra3rs thresholds and Gaia limits; scale hypotheses for processed jpgs
 - [astro/object-lookup-services.md](astro/object-lookup-services.md) — SIMBAD CfA mirror vs CDS 404, Sesame output, SIMBAD TAP case-sensitive LIKE and padded identifiers, size columns, closed AstroBin API and Cloudflare block
 - [astro/nina-sequence-files.md](astro/nina-sequence-files.md) — NINA 3.2 sequence JSON: building it with NINA's own classes, instruction names seen, TakeManyExposures structure, binning $ref sharing, target-name file-pattern token, UI Automation cannot see tab content
+- [astro/pixinsight-xisf-astrometric-solution.md](astro/pixinsight-xisf-astrometric-solution.md) — XISF masters store the WBPP/ImageSolver solution as `PCL:AstrometricSolution:*` properties (base64 doubles in the XML header), header layout, Float32 attachment pixel data, finding the rotation between a master and a processed jpg by star-only correlation
 
 ## Kubernetes
 
