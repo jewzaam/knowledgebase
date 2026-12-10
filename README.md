@@ -130,6 +130,7 @@ This project's discoveries live in the [Knowledgebase](https://github.com/jewzaa
 | [Gaia TAP Star Counts](astro/gaia-tap.md) | Querying Gaia DR3 star counts through the ESA TAP service: request shape, box search, which ADQL forms failed |
 | [Plate Solving](astro/plate-solving.md) | ASTAP CLI and databases, astrometry.net under Cygwin, tetra3rs thresholds, scale hypotheses for processed jpgs |
 | [Object Lookup Services](astro/object-lookup-services.md) | SIMBAD mirror and TAP quirks, CDS Sesame, closed AstroBin API |
+| [NINA Target Scheduler](astro/nina-target-scheduler.md) | Target Scheduler plugin: which filter is taken first, exposure template fields, checking external database edits with the plugin's own API and planner |
 | [NINA Sequence Files](astro/nina-sequence-files.md) | Generating and checking NINA 3.2 sequence JSON with NINA's own classes, instruction types, file pattern tokens, UI automation limits |
 | [PixInsight XISF astrometric solution](astro/pixinsight-xisf-astrometric-solution.md) | WBPP/ImageSolver solution stored as XISF properties, header layout, Float32 pixel data, master-to-jpg rotation matching |
 
